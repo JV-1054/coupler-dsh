@@ -1,0 +1,70 @@
+{
+  "name": "local-coupler",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "description": "Coupler — OpenCode Zen free models inside DSH GO, carried by the local opencode client",
+  "author": "Juniper",
+  "license": "MIT",
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0",
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "check": "node \"${DSH_HOME:-$HOME/.dsh}/skills/dsh-go-plugin/kit/bin/check.mjs\" . --load"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "lib/index.js",
+    "lib/serve.js",
+    "lib/adapter.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": "Coupler",
+    "icon": "link",
+    "contributes": {
+      "composer.tools": [
+        {
+          "id": "coupler-restart",
+          "label": {
+            "zh": "重启客户端",
+            "en": "Restart"
+          },
+          "icon": "refresh"
+        }
+      ],
+      "composer.strip": [
+        {
+          "id": "coupler-status",
+          "icon": "link",
+          "panel": "coupler"
+        }
+      ],
+      "panels": [
+        {
+          "id": "coupler",
+          "title": "Coupler",
+          "icon": "link",
+          "placement": [
+            "session.tab",
+            "features"
+          ],
+          "presentation": "page"
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "eslint": "^9.39.0"
+  }
+}

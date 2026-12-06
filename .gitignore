@@ -1,0 +1,9 @@
+# Installed client, its isolated HOME, and the runtime state it writes.
+vendor/
+
+# Editor and OS noise.
+.DS_Store
+*.log
+
+# Local dev dependencies.
+node_modules/
